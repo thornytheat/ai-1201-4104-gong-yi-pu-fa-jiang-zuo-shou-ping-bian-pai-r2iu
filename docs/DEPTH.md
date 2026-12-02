@@ -15,6 +15,7 @@
 | M5 新场次时效 | 新场次时效 | `/api/talks/frontpage` | `src/civic_talks/lecture_recency/contracts.py` `src/civic_talks/lecture_recency/observations.py` `src/civic_talks/lecture_recency/service.py` | `tests/test_lecture_recency.py` |
 | M6 讲师打散 | 讲师打散 | `/api/talks/frontpage` | `src/civic_talks/speaker_rotation/contracts.py` `src/civic_talks/speaker_rotation/selection.py` `src/civic_talks/speaker_rotation/service.py` | `tests/test_speaker_rotation.py` |
 | M7 首屏席位回执 | 首屏席位回执 | `/api/talks/frontpage` | `src/civic_talks/opening_slate/contracts.py` `src/civic_talks/opening_slate/receipt.py` `src/civic_talks/opening_slate/service.py` | `tests/test_opening_slate.py` |
+| M8 批量分场交接 | 居民分场、候补与回执 | `/api/talks/seat-assignments` | `src/civic_talks/seat_assignments/contracts.py` `src/civic_talks/seat_assignments/eligibility.py` `src/civic_talks/seat_assignments/allocation.py` `src/civic_talks/seat_assignments/service.py` | `tests/test_seat_assignments.py` `tests/test_seat_assignment_workflow.py` |
 
 ## 边界条件与证据
 
@@ -27,3 +28,6 @@
 | TRAP-42 | 观察数据发生在请求以后 | 未来记录抬高线上值 | 观测和接收时间同时对齐 | `src/civic_talks/lecture_recency/observations.py` | `tests/test_lecture_recency.py::TestOperationalSignals::test_invalid_source_clock_is_excluded` |
 | TRAP-32 | 无效排序数值 | NaN 破坏顺序和 JSON | 在排序前拦截非有限值 | `src/civic_talks/speaker_rotation/selection.py` | `tests/test_speaker_rotation.py::TestLiveSelection::test_irrelevant_numeric_outlier_does_not_propagate` |
 | TRAP-19 | 异常发布中的业务前置条件 | 按正常流程继续下发项目 | 输出领域兜底或对应经核验的备用估算 | `src/civic_talks/opening_slate/receipt.py` | `tests/test_opening_slate.py::TestIssuedResult::test_malformed_input_yields_an_auditable_fallback` |
+| TRAP-55 | 别名命中议题排除 | 居民排除的议题换了别名仍被分入 | 议题词与排除词统一 NFKC+casefold 归一后再求交 | `src/civic_talks/seat_assignments/eligibility.py` | `tests/test_seat_assignments.py::TestTopicExclusions::test_excluded_topic_blocks_even_under_alias` |
+| TRAP-56 | 匀位与保首选冲突 | 备选居民挤掉他人首选 | 首选优先、最受限者优先的确定性调剂策略 | `src/civic_talks/seat_assignments/allocation.py` | `tests/test_seat_assignments.py::TestTradeoffPolicy::test_backup_only_resident_does_not_displace_first_choices` |
+| TRAP-57 | 分场单重放不一致 | 目录更正或行序变化改变原单 | 决策按 request_id 冻结到发布头，重放返回原回执 | `src/civic_talks/talk_revisions/service.py` | `tests/test_seat_assignment_workflow.py::TestAssignmentDesk::test_retry_same_batch_after_catalog_correction_keeps_original_sheet` |

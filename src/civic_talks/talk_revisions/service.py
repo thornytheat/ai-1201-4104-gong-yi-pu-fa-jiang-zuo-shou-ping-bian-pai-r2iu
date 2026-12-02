@@ -83,24 +83,32 @@ class CourseSlotRegister:
             return branch_talk_release(store, talk_head, talk_requested, command, talk_token, {'rollback_from': talk_head}, load_talk_policy(store, talk_requested))
 
     def decide(self, attendance_need, talk_request_body, evaluate_talk):
-        talk_payload = talk_fingerprint(talk_request_body)
-        reader = attendance_need.actor.owner_key
+        return self.record_decision(
+            attendance_need.talk_token, attendance_need.actor.owner_key,
+            talk_request_body,
+            lambda edition: evaluate_talk(edition, None, None),
+            pin_release=attendance_need.talk_edition_id)
+
+    def record_decision(self, request_token, principal_key, request_body, evaluate, *, pin_release=None):
+        """Persist a read-side decision with idempotent replay.
+
+        A repeated token with the same body and the same catalog head returns
+        the stored statement; a reused token with changed inputs or an advanced
+        head conflicts with 409.  Shared by the search slate and the batch
+        seat-assignment handoff so both retries stay auditable.
+        """
+        talk_payload = talk_fingerprint(request_body)
         with self.chain.open_talk_transaction(append=True) as store:
             talk_head = latest_talk_release(store)
             if not talk_head:
                 raise Rejected('catalog-empty', 'No changes have been published yet', 503)
-            talk_version = talk_head if attendance_need.talk_edition_id is None else attendance_need.talk_edition_id
+            talk_version = talk_head if pin_release is None else pin_release
             former = store.execute('SELECT principal,content,evaluated_head,statement FROM issued WHERE request=?',
-                                   (attendance_need.talk_token,)).fetchone()
+                                   (request_token,)).fetchone()
             if former is not None:
-                if former[:3] != (reader, talk_payload, talk_head):
+                if former[:3] != (principal_key, talk_payload, talk_head):
                     raise Rejected('decision-id-in-use', 'The prior decision has different inputs or a different head', 409)
                 return decode(former[3])
-            parent = None
-            if attendance_need.previous is not None:
-                previous = store.execute('SELECT statement FROM issued WHERE request=? AND principal=?',
-                                         (attendance_need.previous, reader)).fetchone()
-                parent = decode(previous[0]) if previous else None
-            statement = evaluate_talk(load_talk_release(store, talk_version, talk_head), None, parent)
-            store.execute('INSERT INTO issued VALUES (?,?,?,?,?)', (attendance_need.talk_token, reader, talk_payload, talk_head, encode(statement)))
+            statement = evaluate(load_talk_release(store, talk_version, talk_head))
+            store.execute('INSERT INTO issued VALUES (?,?,?,?,?)', (request_token, principal_key, talk_payload, talk_head, encode(statement)))
         return statement

@@ -1,0 +1,28 @@
+{
+  "request_id": "river-batch-2026-12-02",
+  "at": 1796100000,
+  "residents": [
+    {
+      "resident_id": "resident-lin",
+      "preferred_session": "river-intro",
+      "available_sessions": ["river-intro", "lease-case", "lease-new"],
+      "excluded_topics": []
+    },
+    {
+      "resident_id": "resident-zhao",
+      "preferred_session": "river-intro",
+      "available_sessions": ["river-intro", "lease-case"]
+    },
+    {
+      "resident_id": "resident-chen",
+      "preferred_session": "postponed",
+      "available_sessions": ["lease-new"],
+      "excluded_topics": ["Renter Workshop"]
+    },
+    {
+      "resident_id": "resident-wang",
+      "preferred_session": "river-intro",
+      "available_sessions": ["river-intro"]
+    }
+  ]
+}

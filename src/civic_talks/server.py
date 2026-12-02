@@ -11,6 +11,7 @@ from .portal import TALK_EXPOSURE_ENABLED, TALK_LOOKUP
 
 TALK_PUBLISH = '/api/releases'
 TALK_REVERT = '/api/rollbacks'
+TALK_ASSIGN = '/api/talks/seat-assignments'
 EXPOSURE_PATH = '/api/exposures'
 MAX_BODY = 2 * 1024 * 1024
 
@@ -49,7 +50,7 @@ class Credentials:
 
 
 def routes():
-    talk_channels = {'GET': ['/healthz', '/routes'], 'POST': [TALK_LOOKUP, TALK_PUBLISH, TALK_REVERT]}
+    talk_channels = {'GET': ['/healthz', '/routes'], 'POST': [TALK_LOOKUP, TALK_ASSIGN, TALK_PUBLISH, TALK_REVERT]}
     if TALK_EXPOSURE_ENABLED:
         talk_channels['POST'].append(EXPOSURE_PATH)
     return talk_channels
@@ -108,12 +109,14 @@ class Handler(BaseHTTPRequestHandler):
             if method == 'GET':
                 talk_response = self.portal.health() if path == '/healthz' else {'routes': routes()}
             else:
-                mutates = path != TALK_LOOKUP
+                mutates = path not in (TALK_LOOKUP, TALK_ASSIGN)
                 if mutates and not actor.administrator:
                     raise Rejected('operator-required', 'this route requires the operator key', 403)
                 data = self.json_body()
                 if path == TALK_LOOKUP:
                     talk_response = self.portal.search(data, actor)
+                elif path == TALK_ASSIGN:
+                    talk_response = self.portal.assign_seats(data, actor)
                 elif path == TALK_PUBLISH:
                     talk_response = self.portal.talk_registry.publish(data)
                 elif path == TALK_REVERT:
