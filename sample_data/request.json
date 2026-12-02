@@ -1,0 +1,9 @@
+{
+  "at": 1796100000,
+  "limit": 6,
+  "options": {
+    "audience": "community",
+    "neighborhood": "river"
+  },
+  "query": "renter workshop neighborhood:river"
+}

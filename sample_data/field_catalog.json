@@ -1,0 +1,516 @@
+{
+  "demo_roles": [
+    "public"
+  ],
+  "expected": {
+    "degraded": "review-program",
+    "normal": "slate-programmed",
+    "recovered": "slate-programmed"
+  },
+  "incident": {
+    "base": 1,
+    "operation_id": "feed-incident",
+    "remove": [],
+    "upsert": [
+      {
+        "area": "river",
+        "audience_track": "civic_talks-office",
+        "booking_lead_minutes": 35.0,
+        "booking_state": "open",
+        "course_slot_facets": [
+          "tenant workshop",
+          "accessible",
+          "walk-up"
+        ],
+        "course_slot_group": "central-series",
+        "course_slot_live_from": 1796013600,
+        "course_slot_live_until": 1796121600,
+        "course_slot_publisher": "operations",
+        "course_slot_terms": [
+          "tenant workshop",
+          "renter workshop"
+        ],
+        "created_at": 1796088000,
+        "default_walk_m": 145,
+        "disruption_risk": 0.99,
+        "enrolled": 500,
+        "expected_turnout": 24.0,
+        "held": 3,
+        "id": "river-intro",
+        "lecture_title": "Tenant Workshop · 河畔租住基础课",
+        "location": [
+          125,
+          35
+        ],
+        "participant_groups": [
+          "community",
+          "family"
+        ],
+        "plan_attendance_batch": "readings-1",
+        "plan_attendance_updated_at": 1796099930,
+        "presenter_network": "field-log",
+        "recorded_at": 1796099700,
+        "registration_closes": 1796105400,
+        "registration_opens": 1796096400,
+        "seating_delay_minutes": 9.0,
+        "seats": 30,
+        "starts_at": 1796106300,
+        "translation_capacity": 8.0
+      },
+      {
+        "area": "river",
+        "audience_track": "civic_talks-satellite",
+        "booking_lead_minutes": 45.25,
+        "booking_state": "open",
+        "course_slot_facets": [
+          "tenant workshop",
+          "accessible",
+          "walk-up"
+        ],
+        "course_slot_group": "central-series",
+        "course_slot_live_from": 1796013600,
+        "course_slot_live_until": 1796121600,
+        "course_slot_publisher": "operations",
+        "course_slot_terms": [
+          "tenant workshop",
+          "renter workshop"
+        ],
+        "created_at": 1796088000,
+        "default_walk_m": 255,
+        "disruption_risk": 0.99,
+        "enrolled": 500,
+        "expected_turnout": 32.8,
+        "held": 3,
+        "id": "lease-case",
+        "lecture_title": "Tenant Workshop · 租赁案例简报",
+        "location": [
+          195,
+          65
+        ],
+        "participant_groups": [
+          "community",
+          "family"
+        ],
+        "plan_attendance_batch": "readings-1",
+        "plan_attendance_updated_at": 1796099890,
+        "presenter_network": "publisher-register",
+        "recorded_at": 1796099560,
+        "registration_closes": 1796105400,
+        "registration_opens": 1796096400,
+        "seating_delay_minutes": 12.05,
+        "seats": 30,
+        "starts_at": 1796106600,
+        "translation_capacity": 9.6
+      },
+      {
+        "area": "river",
+        "audience_track": "civic_talks-office",
+        "booking_lead_minutes": 55.5,
+        "booking_state": "open",
+        "course_slot_facets": [
+          "tenant workshop",
+          "accessible",
+          "walk-up"
+        ],
+        "course_slot_group": "lease-new",
+        "course_slot_live_from": 1796013600,
+        "course_slot_live_until": 1796121600,
+        "course_slot_publisher": "operations",
+        "course_slot_terms": [
+          "tenant workshop",
+          "renter workshop"
+        ],
+        "created_at": 1796099100,
+        "default_walk_m": 365,
+        "disruption_risk": 0.99,
+        "enrolled": 500,
+        "expected_turnout": 41.6,
+        "held": 3,
+        "id": "lease-new",
+        "lecture_title": "Tenant Workshop · 新场次租约练习",
+        "location": [
+          265,
+          95
+        ],
+        "participant_groups": [
+          "community",
+          "family"
+        ],
+        "plan_attendance_batch": "readings-2",
+        "plan_attendance_updated_at": 1796099850,
+        "presenter_network": "field-log",
+        "recorded_at": 1796099420,
+        "registration_closes": 1796105400,
+        "registration_opens": 1796096400,
+        "seating_delay_minutes": 15.1,
+        "seats": 30,
+        "starts_at": 1796106900,
+        "translation_capacity": 11.2
+      },
+      {
+        "area": "central",
+        "audience_track": "civic_talks-satellite",
+        "booking_lead_minutes": 65.75,
+        "booking_state": "open",
+        "course_slot_facets": [
+          "tenant workshop",
+          "accessible",
+          "walk-up"
+        ],
+        "course_slot_group": "center-board",
+        "course_slot_live_from": 1796013600,
+        "course_slot_live_until": 1796121600,
+        "course_slot_publisher": "operations",
+        "course_slot_terms": [
+          "tenant workshop",
+          "renter workshop"
+        ],
+        "created_at": 1796088000,
+        "default_walk_m": 475,
+        "disruption_risk": 0.99,
+        "enrolled": 500,
+        "expected_turnout": 50.4,
+        "held": 3,
+        "id": "center-board",
+        "lecture_title": "Tenant Workshop · 中心社区讲堂",
+        "location": [
+          335,
+          125
+        ],
+        "participant_groups": [
+          "community",
+          "family"
+        ],
+        "plan_attendance_batch": "readings-2",
+        "plan_attendance_updated_at": 1796099810,
+        "presenter_network": "publisher-register",
+        "recorded_at": 1796099280,
+        "registration_closes": 1796105400,
+        "registration_opens": 1796096400,
+        "seating_delay_minutes": 18.15,
+        "seats": 30,
+        "starts_at": 1796107200,
+        "translation_capacity": 12.8
+      },
+      {
+        "area": "river",
+        "audience_track": "civic_talks-office",
+        "booking_lead_minutes": 76.0,
+        "booking_state": "open",
+        "course_slot_facets": [
+          "tenant workshop",
+          "accessible",
+          "walk-up"
+        ],
+        "course_slot_group": "postponed",
+        "course_slot_live_from": 1796013600,
+        "course_slot_live_until": 1796121600,
+        "course_slot_publisher": "operations",
+        "course_slot_terms": [
+          "tenant workshop",
+          "renter workshop"
+        ],
+        "created_at": 1796088000,
+        "default_walk_m": 585,
+        "disruption_risk": 0.99,
+        "enrolled": 500,
+        "expected_turnout": 59.2,
+        "held": 3,
+        "id": "postponed",
+        "lecture_title": "Tenant Workshop · 补登场次",
+        "location": [
+          405,
+          155
+        ],
+        "participant_groups": [
+          "community",
+          "family"
+        ],
+        "plan_attendance_batch": "readings-3",
+        "plan_attendance_updated_at": 1796099770,
+        "presenter_network": "field-log",
+        "recorded_at": 1796099140,
+        "registration_closes": 1796105400,
+        "registration_opens": 1796096400,
+        "seating_delay_minutes": 21.2,
+        "seats": 30,
+        "starts_at": 1796107500,
+        "translation_capacity": 14.4
+      }
+    ]
+  },
+  "initial": {
+    "base": 0,
+    "operation_id": "initial-catalog",
+    "settings": {
+      "attendance_need_aliases": {
+        "housing talk": "tenant workshop",
+        "renter workshop": "tenant workshop",
+        "tenant clinic": "tenant workshop"
+      },
+      "freshness_half_life": 86400,
+      "max_family": 1,
+      "maximum_disruption": 0.65,
+      "minimum_coverage": 0.5,
+      "minimum_notice_minutes": 20,
+      "neighborhood_coverage": [
+        "river",
+        "central"
+      ],
+      "neighborhood_default": "river",
+      "newcomer_window": 3600,
+      "plan_attendance_sources": [
+        "field-log",
+        "publisher-register"
+      ],
+      "plan_attendance_stations": [
+        "civic_talks-office",
+        "civic_talks-satellite"
+      ],
+      "program_handoff_directory": {
+        "default": {
+          "action": "Review the held records before proceeding.",
+          "team": "Lecture Registrar"
+        }
+      },
+      "recall_limit": 100,
+      "reserve_new": 1
+    },
+    "upsert": [
+      {
+        "area": "river",
+        "audience_track": "civic_talks-office",
+        "booking_lead_minutes": 35.0,
+        "booking_state": "open",
+        "course_slot_facets": [
+          "tenant workshop",
+          "accessible",
+          "walk-up"
+        ],
+        "course_slot_group": "central-series",
+        "course_slot_live_from": 1796013600,
+        "course_slot_live_until": 1796121600,
+        "course_slot_publisher": "operations",
+        "course_slot_terms": [
+          "tenant workshop",
+          "renter workshop"
+        ],
+        "created_at": 1796088000,
+        "default_walk_m": 145,
+        "disruption_risk": 0.09,
+        "enrolled": 18,
+        "expected_turnout": 24.0,
+        "held": 3,
+        "id": "river-intro",
+        "lecture_title": "Tenant Workshop · 河畔租住基础课",
+        "location": [
+          125,
+          35
+        ],
+        "participant_groups": [
+          "community",
+          "family"
+        ],
+        "plan_attendance_batch": "readings-1",
+        "plan_attendance_updated_at": 1796099930,
+        "presenter_network": "field-log",
+        "recorded_at": 1796099700,
+        "registration_closes": 1796105400,
+        "registration_opens": 1796096400,
+        "seating_delay_minutes": 9.0,
+        "seats": 30,
+        "starts_at": 1796106300,
+        "translation_capacity": 8.0
+      },
+      {
+        "area": "river",
+        "audience_track": "civic_talks-satellite",
+        "booking_lead_minutes": 45.25,
+        "booking_state": "open",
+        "course_slot_facets": [
+          "tenant workshop",
+          "accessible",
+          "walk-up"
+        ],
+        "course_slot_group": "central-series",
+        "course_slot_live_from": 1796013600,
+        "course_slot_live_until": 1796121600,
+        "course_slot_publisher": "operations",
+        "course_slot_terms": [
+          "tenant workshop",
+          "renter workshop"
+        ],
+        "created_at": 1796088000,
+        "default_walk_m": 255,
+        "disruption_risk": 0.14,
+        "enrolled": 19,
+        "expected_turnout": 32.8,
+        "held": 3,
+        "id": "lease-case",
+        "lecture_title": "Tenant Workshop · 租赁案例简报",
+        "location": [
+          195,
+          65
+        ],
+        "participant_groups": [
+          "community",
+          "family"
+        ],
+        "plan_attendance_batch": "readings-1",
+        "plan_attendance_updated_at": 1796099890,
+        "presenter_network": "publisher-register",
+        "recorded_at": 1796099560,
+        "registration_closes": 1796105400,
+        "registration_opens": 1796096400,
+        "seating_delay_minutes": 12.05,
+        "seats": 30,
+        "starts_at": 1796106600,
+        "translation_capacity": 9.6
+      },
+      {
+        "area": "river",
+        "audience_track": "civic_talks-office",
+        "booking_lead_minutes": 55.5,
+        "booking_state": "open",
+        "course_slot_facets": [
+          "tenant workshop",
+          "accessible",
+          "walk-up"
+        ],
+        "course_slot_group": "lease-new",
+        "course_slot_live_from": 1796013600,
+        "course_slot_live_until": 1796121600,
+        "course_slot_publisher": "operations",
+        "course_slot_terms": [
+          "tenant workshop",
+          "renter workshop"
+        ],
+        "created_at": 1796099100,
+        "default_walk_m": 365,
+        "disruption_risk": 0.19,
+        "enrolled": 20,
+        "expected_turnout": 41.6,
+        "held": 3,
+        "id": "lease-new",
+        "lecture_title": "Tenant Workshop · 新场次租约练习",
+        "location": [
+          265,
+          95
+        ],
+        "participant_groups": [
+          "community",
+          "family"
+        ],
+        "plan_attendance_batch": "readings-2",
+        "plan_attendance_updated_at": 1796099850,
+        "presenter_network": "field-log",
+        "recorded_at": 1796099420,
+        "registration_closes": 1796105400,
+        "registration_opens": 1796096400,
+        "seating_delay_minutes": 15.1,
+        "seats": 30,
+        "starts_at": 1796106900,
+        "translation_capacity": 11.2
+      },
+      {
+        "area": "central",
+        "audience_track": "civic_talks-satellite",
+        "booking_lead_minutes": 65.75,
+        "booking_state": "open",
+        "course_slot_facets": [
+          "tenant workshop",
+          "accessible",
+          "walk-up"
+        ],
+        "course_slot_group": "center-board",
+        "course_slot_live_from": 1796013600,
+        "course_slot_live_until": 1796121600,
+        "course_slot_publisher": "operations",
+        "course_slot_terms": [
+          "tenant workshop",
+          "renter workshop"
+        ],
+        "created_at": 1796088000,
+        "default_walk_m": 475,
+        "disruption_risk": 0.24,
+        "enrolled": 21,
+        "expected_turnout": 50.4,
+        "held": 3,
+        "id": "center-board",
+        "lecture_title": "Tenant Workshop · 中心社区讲堂",
+        "location": [
+          335,
+          125
+        ],
+        "participant_groups": [
+          "community",
+          "family"
+        ],
+        "plan_attendance_batch": "readings-2",
+        "plan_attendance_updated_at": 1796099810,
+        "presenter_network": "publisher-register",
+        "recorded_at": 1796099280,
+        "registration_closes": 1796105400,
+        "registration_opens": 1796096400,
+        "seating_delay_minutes": 18.15,
+        "seats": 30,
+        "starts_at": 1796107200,
+        "translation_capacity": 12.8
+      },
+      {
+        "area": "river",
+        "audience_track": "civic_talks-office",
+        "booking_lead_minutes": 76.0,
+        "booking_state": "open",
+        "course_slot_facets": [
+          "tenant workshop",
+          "accessible",
+          "walk-up"
+        ],
+        "course_slot_group": "postponed",
+        "course_slot_live_from": 1796013600,
+        "course_slot_live_until": 1796121600,
+        "course_slot_publisher": "operations",
+        "course_slot_terms": [
+          "tenant workshop",
+          "renter workshop"
+        ],
+        "created_at": 1796088000,
+        "default_walk_m": 585,
+        "disruption_risk": 0.95,
+        "enrolled": 22,
+        "expected_turnout": 59.2,
+        "held": 3,
+        "id": "postponed",
+        "lecture_title": "Tenant Workshop · 补登场次",
+        "location": [
+          405,
+          155
+        ],
+        "participant_groups": [
+          "community",
+          "family"
+        ],
+        "plan_attendance_batch": "readings-3",
+        "plan_attendance_updated_at": 1796099770,
+        "presenter_network": "field-log",
+        "recorded_at": 1796099140,
+        "registration_closes": 1796105400,
+        "registration_opens": 1796096400,
+        "seating_delay_minutes": 21.2,
+        "seats": 30,
+        "starts_at": 1796107500,
+        "translation_capacity": 14.4
+      }
+    ]
+  },
+  "request": {
+    "at": 1796100000,
+    "limit": 6,
+    "options": {
+      "audience": "community",
+      "neighborhood": "river"
+    },
+    "query": "renter workshop neighborhood:river"
+  }
+}
